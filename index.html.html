@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>FSSAI License Expiry Checker</title>
+<meta name="claude:search" content="A tracker where a food business enters its 14-digit FSSAI license number and expiry date. It shows whether each license is valid, expiring soon or expired, with days left, alerts and a WhatsApp reminder button. Available in Hinglish, English and Hindi. Also called FSSAI renewal reminder or license validity tracker.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20190%20190%22%20width%3D%22190%22%20height%3D%22190%22%20role%3D%22img%22%20aria-label%3D%22License%20Tracker%20icon%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22gi%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a9448%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f3d22%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%20%3Ccircle%20cx%3D%2295%22%20cy%3D%2295%22%20r%3D%2290%22%20fill%3D%22url%28%23gi%29%22%2F%3E%20%3Ccircle%20cx%3D%2295%22%20cy%3D%2295%22%20r%3D%2281%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.3%22%20stroke-width%3D%222%22%2F%3E%20%3Cg%20transform%3D%22translate%2895%20100%29%20scale%28.92%29%20translate%28-95%20-92%29%22%3E%3Crect%20x%3D%2244%22%20y%3D%2248%22%20width%3D%22102%22%20height%3D%22100%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%2F%3E%20%3Cpath%20d%3D%22M44%2082V63a15%2015%200%200%201%2015-15h72a15%2015%200%200%201%2015%2015v19z%22%20fill%3D%22%23f59e0b%22%2F%3E%20%3Crect%20x%3D%2269%22%20y%3D%2236%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%230f3d22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%20%3Crect%20x%3D%22111%22%20y%3D%2236%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%230f3d22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%20%3Cpath%20d%3D%22M69%20117l17%2017%2036-37%22%20fill%3D%22none%22%20stroke%3D%22%2315803d%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%20%3Cg%20transform%3D%22translate%28-14%202%29%22%3E%3Cpath%20d%3D%22M146%2044c-4-17%208-31%2028-32%203%2018-8%2031-28%2032z%22%20fill%3D%22%2386efac%22%2F%3E%3Cpath%20d%3D%22M148%2042c6-9%2013-16%2022-22%22%20fill%3D%22none%22%20stroke%3D%22%230f3d22%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3C%2Fg%3E%20%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* colours: light first, dark overrides below */
+:root {
+  --bg: #f3f6f4;
+  --surface: #fff;
+  --ink: #10261a;
+  --mut: #55655b;
+  --line: #d9e2dc;
+  --hero: #0f3d22;
+  --green: #15803d;
+  --okbg: #dcfce7;
+  --ok: #166534;
+  --warn: #92400e;
+  --warnbg: #fef3c7;
+  --bad: #b91c1c;
+  --badbg: #fee2e2;
+  --input: #fff;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg: #0e1511;
+    --surface: #16201a;
+    --ink: #e7f0ea;
+    --mut: #9cb0a3;
+    --line: #27362d;
+    --hero: #0a2b18;
+    --green: #4ade80;
+    --okbg: #14351f;
+    --ok: #86efac;
+    --warn: #fcd34d;
+    --warnbg: #3a2c0d;
+    --bad: #fca5a5;
+    --badbg: #3f1c1c;
+    --input: #0e1511;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "Public Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+a {
+  color: var(--green);
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* header */
+header.top {
+  background: var(--hero);
+  color: #fff;
+}
+
+header.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+
+nav a {
+  color: #cfe8d8;
+  text-decoration: none;
+  font-size: .92rem;
+  margin-left: 22px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+/* hero section */
+.hero {
+  background: var(--hero);
+  color: #fff;
+  padding: 36px 0 84px;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+h1 {
+  font-size: clamp(1.9rem,4.4vw,2.9rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin: 8px 0 16px;
+  font-weight: 800;
+}
+
+.lead {
+  color: #cfe8d8;
+  max-width: 46ch;
+  margin: 0 0 22px;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 46ch;
+}
+
+.facts li {
+  display: flex;
+  gap: 10px;
+  color: #e6f4ea;
+  font-size: .95rem;
+}
+
+.facts svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+/* form card */
+.panel {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+}
+
+.panel h2 {
+  margin: 0 0 2px;
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+}
+
+.panel p.s {
+  margin: 0 0 6px;
+  color: var(--mut);
+  font-size: .9rem;
+}
+
+label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 14px 0 5px;
+}
+
+label small {
+  font-weight: 400;
+  color: var(--mut);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--ink);
+  font: inherit;
+}
+
+input: focus {
+  border-color: var(--green);
+}
+
+.btn {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 18px;
+  font: inherit;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.link {
+  background: none;
+  border: 0;
+  color: var(--green);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 0 0;
+  text-decoration: underline;
+}
+
+.err {
+  color: var(--bad);
+  font-size: .86rem;
+  min-height: 1.3em;
+  margin-top: 8px;
+}
+
+.wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #25d366;
+  color: #052e16;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: .9rem;
+}
+
+/* main content */
+main {
+  margin-top: -44px;
+  padding-bottom: 40px;
+}
+
+.sec {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.sec h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  letter-spacing: -.01em;
+}
+
+/* summary numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.stat {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.stat span {
+  font-size: .82rem;
+  color: var(--mut);
+}
+
+.alerts {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.alert {
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: .92rem;
+  border-left: 4px solid;
+}
+
+.alert.bad {
+  background: var(--badbg);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.alert.warn {
+  background: var(--warnbg);
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.alert.ok {
+  background: var(--okbg);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* license rows */
+.row {
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.nm {
+  font-weight: 700;
+}
+
+.sm {
+  color: var(--mut);
+  font-size: .86rem;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+.days {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.pill {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-top: 2px;
+}
+
+.pill.ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+
+.pill.warn {
+  background: var(--warnbg);
+  color: var(--warn);
+}
+
+.pill.bad {
+  background: var(--badbg);
+  color: var(--bad);
+}
+
+.d-ok {
+  color: var(--ok);
+}
+
+.d-warn {
+  color: var(--warn);
+}
+
+.d-bad {
+  color: var(--bad);
+}
+
+.acts {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.ghost:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.empty {
+  text-align: center;
+  padding: 26px 10px;
+  color: var(--mut);
+}
+
+/* how it works */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+
+.steps li {
+  counter-increment: s;
+  padding-top: 12px;
+  border-top: 3px solid var(--green);
+}
+
+.steps li::before {
+  content: "Step " counter(s);
+  display: block;
+  font-size: .82rem;
+  color: var(--mut);
+  margin-bottom: 2px;
+}
+
+.steps b {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.steps span {
+  color: var(--mut);
+  font-size: .92rem;
+}
+
+/* footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 30px;
+  color: var(--mut);
+  font-size: .85rem;
+}
+
+.langsel {
+  margin-left: 22px;
+  background: #0a2b18;
+  color: #fff;
+  border: 1px solid #2f6b46;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: .88rem;
+}
+
+/* pictures and extra sections */
+.art {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-top: 28px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.feat .ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--okbg);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+.feat h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+.feat p {
+  margin: 0;
+  color: var(--mut);
+  font-size: .92rem;
+}
+.biz {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.biz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.biz div {
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: .95rem;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+details:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  color: var(--green);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+details[open] summary::after {
+  content: "\2212";
+}
+details p {
+  margin: 8px 0 0;
+  color: var(--mut);
+}
+
+/* rules section */
+.hint {
+  font-size: .8rem;
+  color: var(--mut);
+  margin-top: 6px;
+}
+.sub2 {
+  margin: -6px 0 14px;
+  color: var(--mut);
+  font-size: .9rem;
+}
+.notice {
+  background: var(--warnbg);
+  color: var(--warn);
+  border-left: 4px solid var(--warn);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: .93rem;
+}
+.notice b {
+  display: block;
+  margin-bottom: 4px;
+}
+details ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--mut);
+}
+details li {
+  margin: 5px 0;
+}
+/* logo */
+a.brand {
+  color: inherit;
+  text-decoration: none;
+  gap: 12px;
+}
+.brandicon {
+  width: 44px;
+  height: 44px;
+  display: block;
+  flex: none;
+}
+.brandname {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+.brandname b {
+  color: #86efac;
+  font-weight: 800;
+}
+.footbrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.footbrand svg {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.footbrand b {
+  color: var(--green);
+  font-weight: 800;
+}
+/* verification */
+.vrow {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-size: .8rem;
+}
+.vtag {
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.v-no {
+  background: var(--warnbg);
+  color: var(--warn);
+}
+.v-ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+.vlink {
+  color: var(--green);
+  font-weight: 600;
+}
+.vbtn {
+  background: none;
+  border: 0;
+  color: var(--mut);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+a.verify {
+  display: inline-block;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: .9rem;
+  margin: 0 8px 8px 0;
+}
+/* name cross-check */
+.vname {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+.vname input {
+  flex: 1 1 190px;
+  max-width: 270px;
+  width: auto;
+  padding: 7px 9px;
+  font-size: .82rem;
+}
+.vname .vtag {
+  font-size: .8rem;
+}
+.v-bad {
+  background: var(--badbg);
+  color: var(--bad);
+}
+@media (max-width:860px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero {
+    padding-bottom: 70px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+  .stat:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .acts {
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  nav a:not(:last-child) {
+    display: none;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="License Tracker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" class="brandicon" role="img" aria-label="License Tracker icon">
+<defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9448"/><stop offset="1" stop-color="#0f3d22"/></linearGradient></defs>
+<circle cx="95" cy="95" r="90" fill="url(#gh)"/>
+<circle cx="95" cy="95" r="81" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+<g transform="translate(95 100) scale(.92) translate(-95 -92)"><rect x="44" y="48" width="102" height="100" rx="15" fill="#fff"/>
+<path d="M44 82V63a15 15 0 0 1 15-15h72a15 15 0 0 1 15 15v19z" fill="#f59e0b"/>
+<rect x="69" y="36" width="10" height="24" rx="5" fill="#0f3d22" stroke="#fff" stroke-width="3"/>
+<rect x="111" y="36" width="10" height="24" rx="5" fill="#0f3d22" stroke="#fff" stroke-width="3"/>
+<path d="M69 117l17 17 36-37" fill="none" stroke="#15803d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-14 2)"><path d="M146 44c-4-17 8-31 28-32 3 18-8 31-28 32z" fill="#86efac"/><path d="M148 42c6-9 13-16 22-22" fill="none" stroke="#0f3d22" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g>
+</svg><span class="brandname">License <b>Tracker</b></span></a>
+  <nav><a href="#check">Checker</a><a href="#list">Mere licenses</a><a href="#how">Kaise kaam karta hai</a><a href="#rules">Rules</a><select class="langsel" id="lang" aria-label="Language"><option value="hl">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option></select></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Aapka FSSAI license kab expire hoga, ek hi jagah dekhein</h1>
+    <p class="lead">License number aur expiry date daalein. Status turant dikhega, aur zaroorat padne par WhatsApp par reminder bhej sakte hain.</p>
+    <ul class="facts">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Valid, jaldi expire ya expired, status saaf dikhta hai</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Expiry se 90, 30 aur 7 din pehle se alert</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ek se zyada licenses ek saath track karein</li>
+    </ul>
+    <svg class="art" viewBox="0 0 440 230" aria-hidden="true">
+      <circle cx="330" cy="115" r="100" fill="#15803d" opacity=".35"/>
+      <path d="M40 68V44a14 14 0 0 1 14-14h222a14 14 0 0 1 14 14v24z" fill="#15803d"/>
+      <rect x="40" y="30" width="250" height="165" rx="14" fill="none" stroke="#fff" stroke-width="0"/>
+      <path d="M40 68h250v113a14 14 0 0 1-14 14H54a14 14 0 0 1-14-14z" fill="#fff"/>
+      <rect x="58" y="44" width="90" height="8" rx="4" fill="#fff" opacity=".9"/>
+      <rect x="58" y="56" width="56" height="6" rx="3" fill="#86efac"/>
+      <path d="M58 97H282" stroke="#d2e5d8" stroke-width="18" stroke-dasharray="12 4"/>
+      <rect x="58" y="122" width="120" height="8" rx="4" fill="#d9e2dc"/>
+      <rect x="58" y="138" width="90" height="8" rx="4" fill="#d9e2dc"/>
+      <rect x="58" y="158" width="96" height="22" rx="11" fill="#dcfce7"/>
+      <circle cx="70" cy="169" r="5" fill="#15803d"/>
+      <rect x="82" y="165" width="58" height="8" rx="4" fill="#86efac"/>
+      <circle cx="250" cy="150" r="28" fill="#15803d" stroke="#fff" stroke-width="4"/>
+      <path d="M237 150l9 9 18-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="300" y="60" width="110" height="120" rx="12" fill="#fff"/>
+      <path d="M300 90V72a12 12 0 0 1 12-12h86a12 12 0 0 1 12 12v18z" fill="#f59e0b"/>
+      <rect x="324" y="50" width="8" height="20" rx="4" fill="#0f3d22"/>
+      <rect x="378" y="50" width="8" height="20" rx="4" fill="#0f3d22"/>
+      <g stroke="#d9e2dc" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 18">
+        <path d="M320 110h76"/><path d="M320 128h76"/><path d="M320 146h76"/><path d="M320 164h76"/>
+      </g>
+      <circle cx="374" cy="146" r="9" fill="#b91c1c"/>
+      <circle cx="400" cy="40" r="22" fill="#f59e0b"/>
+      <path d="M400 28c-6 0-9 5-9 10v6l-3 4h24l-3-4v-6c0-5-3-10-9-10z" fill="#fff"/>
+      <path d="M396 50a4 4 0 0 0 8 0z" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="panel" id="check">
+    <h2>License check karein</h2>
+    <p class="s">Expiry date aapke certificate par likhi hoti hai.</p>
+    <label for="name">Business ka naam</label>
+    <input id="name" placeholder="Jaise: Sharma Sweets" maxlength="60" autocomplete="off">
+    <label for="num">FSSAI license number <small>(14 digit)</small></label>
+    <input id="num" inputmode="numeric" maxlength="14" placeholder="12345678901234" autocomplete="off">
+    <div class="hint">Ye tool sirf number ka format check karta hai. Asli hone ki verification FoSCoS par karein.</div>
+    <label for="exp">Expiry date</label>
+    <input id="exp" type="date">
+    <div class="hint">Naye license (1 April 2026 ke baad) mein expiry nahi hoti. Aise mein annual fee ki due date daalein.</div>
+    <label for="phone">WhatsApp number <small>(alert ke liye, optional)</small></label>
+    <input id="phone" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="off">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="add">Check aur save karein</button>
+    <button class="link" id="notif" type="button">Browser notifications chalu karein</button>
+    <div id="sent" style="margin-top:12px"></div>
+  </div>
+</div></section>
+
+<main class="wrap">
+  <section class="sec" id="list">
+    <h2>Mere licenses</h2>
+    <div class="stats">
+      <div class="stat"><b id="s-all">0</b><span>Kul licenses</span></div>
+      <div class="stat"><b id="s-ok">0</b><span>Valid</span></div>
+      <div class="stat"><b id="s-soon">0</b><span>90 din ke andar expire</span></div>
+      <div class="stat"><b id="s-bad">0</b><span>Expired</span></div>
+    </div>
+    <div class="alerts" id="alerts"></div>
+    <div id="rows"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>Kaise kaam karta hai</h2>
+    <ol class="steps">
+      <li><b>Details daalein</b><span>Business ka naam, 14 digit license number aur certificate par likhi expiry date.</span></li>
+      <li><b>Status dekhein</b><span>Page batata hai ki license valid hai, jaldi expire hoga ya expire ho chuka hai.</span></li>
+      <li><b>Alert paayein</b><span>Reminder WhatsApp par bhejein ya browser notification chalu rakhein.</span></li>
+    </ol>
+  </section>
+  <section class="sec" id="why">
+    <h2>Ise kyun use karein</h2>
+    <div class="grid3">
+      <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/></svg></div><h3>Renewal kabhi miss na ho</h3><p>Din bache hain, saaf dikhta hai. Alerts 90, 30 aur 7 din pehle se aate hain.</p></div>
+      <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Reminder wahin jahan aap kaam karte hain</h3><p>WhatsApp par ready message bhejein ya browser notification chalu rakhein.</p></div>
+      <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private aur simple</h3><p>Koi account ya server nahi. Aapka data sirf aapke browser mein rehta hai.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="who">
+    <h2>Food businesses ke liye bana</h2>
+    <div class="grid3">
+      <div class="biz"><svg viewBox="0 22 160 88" aria-hidden="true">
+        <rect width="160" height="110" rx="0" fill="#e3f1e8"/>
+        <rect x="26" y="58" width="108" height="42" fill="#fff"/>
+        <path d="M28 38h104l8 20H20z" fill="#b45309"/>
+        <path d="M46 38l-5 20M64 38l-3 20M82 38l-1 20M100 38l1 20M118 38l3 20" stroke="#fff" stroke-width="6" opacity=".5"/>
+        <rect x="66" y="70" width="28" height="30" rx="3" fill="#0f3d22"/>
+        <rect x="34" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <rect x="100" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <path d="M40 74h14v6a7 7 0 0 1-14 0z" fill="#92400e"/><path d="M54 76h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#92400e" stroke-width="2"/><path d="M104 82h18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+        <rect x="14" y="100" width="132" height="4" rx="2" fill="#9fc3ad"/>
+      </svg><div>Restaurants aur cafes</div></div>
+      <div class="biz"><svg viewBox="0 22 160 88" aria-hidden="true">
+        <rect width="160" height="110" rx="0" fill="#e3f1e8"/>
+        <rect x="26" y="58" width="108" height="42" fill="#fff"/>
+        <path d="M28 38h104l8 20H20z" fill="#b91c1c"/>
+        <path d="M46 38l-5 20M64 38l-3 20M82 38l-1 20M100 38l1 20M118 38l3 20" stroke="#fff" stroke-width="6" opacity=".5"/>
+        <rect x="66" y="70" width="28" height="30" rx="3" fill="#0f3d22"/>
+        <rect x="34" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <rect x="100" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <rect x="38" y="78" width="18" height="9" rx="2" fill="#b45309"/><circle cx="47" cy="75" r="3.5" fill="#b91c1c"/><circle cx="113" cy="80" r="7" fill="#f59e0b"/>
+        <rect x="14" y="100" width="132" height="4" rx="2" fill="#9fc3ad"/>
+      </svg><div>Sweet shops aur bakeries</div></div>
+      <div class="biz"><svg viewBox="0 22 160 88" aria-hidden="true">
+        <rect width="160" height="110" rx="0" fill="#e3f1e8"/>
+        <rect x="26" y="58" width="108" height="42" fill="#fff"/>
+        <path d="M28 38h104l8 20H20z" fill="#15803d"/>
+        <path d="M46 38l-5 20M64 38l-3 20M82 38l-1 20M100 38l1 20M118 38l3 20" stroke="#fff" stroke-width="6" opacity=".5"/>
+        <rect x="66" y="70" width="28" height="30" rx="3" fill="#0f3d22"/>
+        <rect x="34" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <rect x="100" y="68" width="26" height="22" rx="3" fill="#cfe5d6"/>
+        <path d="M38 76h18l-3 12H41z" fill="#15803d"/><path d="M42 76c0-6 10-6 10 0" fill="none" stroke="#15803d" stroke-width="2"/><circle cx="108" cy="80" r="5" fill="#b91c1c"/><circle cx="118" cy="82" r="4" fill="#f59e0b"/>
+        <rect x="14" y="100" width="132" height="4" rx="2" fill="#9fc3ad"/>
+      </svg><div>Grocery aur retail</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rules">
+    <h2>FSSAI ke rules aur guidelines</h2>
+    <p class="sub2">December 2026 tak ki jaankari, sirf general guidance ke liye. Rules badal sakte hain, isliye FoSCoS par confirm karein.</p>
+    <div class="notice"><b>2026 ka sabse bada badlaav</b>1 April 2026 ya uske baad jaari hue license aur registration perpetual hain, yaani unki koi expiry date ya renewal nahi hota. Lekin annual fee har saal bharni padti hai, warna license apne aap suspend maana jaata hai. Purane certificates par chhapi expiry date tab tak lagu rehti hai jab tak wo naye system mein nahi aate.</div>
+    <details open><summary>Kaunsa certificate chahiye?</summary><p>1 April 2026 se turnover ke hisaab se: Registration ₹1.5 crore tak, State license ₹1.5 crore se ₹50 crore tak, aur Central license ₹50 crore se upar. Kuch kaam, jaise importers ya caterers, par alag niyam lagte hain, isliye apni category FoSCoS par check karein.</p></details>
+    <details><summary>Annual fee aur suspension</summary><p>Annual fee har saal bharna zaroori hai. Fee na bharne par license suspend maana jaata hai, aur tab tak food business chalana mana hai. Late fee aur grace period ki details FoSCoS par dekhein. Is tracker mein annual fee ki due date daal kar aap reminder paa sakte hain.</p></details>
+    <details><summary>Roz ki compliance checklist</summary><ul>
+      <li>Certificate aur 14 digit number dukaan par dikhayein.</li>
+      <li>Packaged food ke label par FSSAI logo aur number chhapein.</li>
+      <li>Schedule 4 ke hygiene aur sanitary niyam follow karein.</li>
+      <li>Jahan license ki shart ho, FoSTaC training wala food safety supervisor rakhein.</li>
+      <li>Safai, pest control, paani ki testing aur staff ki medical fitness ke record rakhein.</li>
+      <li>Jahan lagu ho, FoSCoS par annual return file karein (aam taur par 31 May tak).</li>
+      <li>Business ya address mein badlaav ho toh FoSCoS par update karein.</li>
+    </ul></details>
+    <details><summary>Niyam todne par saza</summary><p>Bina license ya registration ke food business chalane par 6 mahine tak ki jail aur ₹5 lakh tak ka jurmana ho sakta hai (FSS Act 2006, Section 63). Hygiene ke niyam todne par pehle improvement notice milta hai, aur lagatar galti par license suspend ya cancel ho sakta hai.</p></details>
+    <details><summary>Official sources</summary><p>Latest rules aur fees ke liye in official sites par jaayein:</p><ul>
+      <li><a href="https://www.fssai.gov.in" target="_blank" rel="noopener">fssai.gov.in</a></li>
+      <li><a href="https://foscos.fssai.gov.in" target="_blank" rel="noopener">foscos.fssai.gov.in</a></li>
+    </ul></details>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>Aksar poochhe jaane wale sawaal</h2>
+    <details><summary>Kya ye FSSAI database se license check karta hai?</summary><p>Nahi. Expiry date aap certificate se daalte hain. Asli verification ke liye official FSSAI portal use karein.</p></details>
+    <details><summary>Mera data kahan save hota hai?</summary><p>Sirf aapke browser ke localStorage mein. Kuch bhi kisi server par nahi bheja jaata.</p></details>
+    <details><summary>Kya WhatsApp message apne aap chala jaata hai?</summary><p>Nahi. WhatsApp tayyar message ke saath khulta hai aur aap Send dabate hain.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="footbrand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" class="" role="img" aria-label="License Tracker icon">
+<defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9448"/><stop offset="1" stop-color="#0f3d22"/></linearGradient></defs>
+<circle cx="95" cy="95" r="90" fill="url(#gf)"/>
+<circle cx="95" cy="95" r="81" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+<g transform="translate(95 100) scale(.92) translate(-95 -92)"><rect x="44" y="48" width="102" height="100" rx="15" fill="#fff"/>
+<path d="M44 82V63a15 15 0 0 1 15-15h72a15 15 0 0 1 15 15v19z" fill="#f59e0b"/>
+<rect x="69" y="36" width="10" height="24" rx="5" fill="#0f3d22" stroke="#fff" stroke-width="3"/>
+<rect x="111" y="36" width="10" height="24" rx="5" fill="#0f3d22" stroke="#fff" stroke-width="3"/>
+<path d="M69 117l17 17 36-37" fill="none" stroke="#15803d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-14 2)"><path d="M146 44c-4-17 8-31 28-32 3 18-8 31-28 32z" fill="#86efac"/><path d="M148 42c6-9 13-16 22-22" fill="none" stroke="#0f3d22" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g>
+</svg><span>License <b>Tracker</b></span></div>
+  Aapka data sirf is device ke browser mein save hota hai. Asli license ki verification aur renewal ke niyam ke liye official portal dekhein: <a href="https://foscos.fssai.gov.in" target="_blank" rel="noopener">foscos.fssai.gov.in</a>. Ye tool FSSAI ka official hissa nahi hai.
+</div></footer>
+
+<script>
+// FSSAI license tracker
+// Runs fully in the browser, data lives in localStorage (no backend).
+
+const STORAGE_KEY = 'fssai-items';
+const LANG_KEY = 'fssai-lang';
+const WA_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 003.4 17.2L2 22l4.9-1.3A11 11 0 0020.5 3.5zM12 20a8.9 8.9 0 01-4.5-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.9 8.9 0 1112 20zm4.9-6.6c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a7.3 7.3 0 01-3.6-3.1c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>';
+
+let licenses = [];
+let currentLang = 'hl';
+
+try {
+  licenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+} catch (err) {
+  licenses = [];
+}
+try {
+  currentLang = localStorage.getItem(LANG_KEY) || 'hl';
+} catch (err) {
+  // storage blocked, stay on the default language
+}
+
+const byId = (id) => document.getElementById(id);
+
+
+/* ---------- translations ----------
+   Each row is [Hinglish (default text on the page), English, Hindi].
+   The Hinglish text doubles as the lookup key. */
+const translations = [
+['Checker','Checker','चेकर'],
+['Mere licenses','My licenses','मेरे लाइसेंस'],
+['Kaise kaam karta hai','How it works','यह कैसे काम करता है'],
+['Aapka FSSAI license kab expire hoga, ek hi jagah dekhein','See when your FSSAI license expires, all in one place','आपका FSSAI लाइसेंस कब एक्सपायर होगा, एक ही जगह देखें'],
+['License number aur expiry date daalein. Status turant dikhega, aur zaroorat padne par WhatsApp par reminder bhej sakte hain.','Enter your license number and expiry date. The status shows instantly, and you can send a reminder on WhatsApp when needed.','लाइसेंस नंबर और एक्सपायरी डेट डालें। स्टेटस तुरंत दिखेगा, और ज़रूरत पड़ने पर WhatsApp पर रिमाइंडर भेज सकते हैं।'],
+['Valid, jaldi expire ya expired, status saaf dikhta hai','Clear status: valid, expiring soon or expired','साफ़ स्टेटस: वैलिड, जल्दी एक्सपायर या एक्सपायर्ड'],
+['Expiry se 90, 30 aur 7 din pehle se alert','Alerts from 90, 30 and 7 days before expiry','एक्सपायरी से 90, 30 और 7 दिन पहले से अलर्ट'],
+['Ek se zyada licenses ek saath track karein','Track several licenses together','एक से ज़्यादा लाइसेंस एक साथ ट्रैक करें'],
+['License check karein','Check a license','लाइसेंस चेक करें'],
+['Expiry date aapke certificate par likhi hoti hai.','The expiry date is printed on your certificate.','एक्सपायरी डेट आपके सर्टिफिकेट पर लिखी होती है।'],
+['Business ka naam','Business name','बिज़नेस का नाम'],
+['FSSAI license number','FSSAI license number','FSSAI लाइसेंस नंबर'],
+['(14 digit)','(14 digits)','(14 अंक)'],
+['Expiry date','Expiry date','एक्सपायरी डेट'],
+['WhatsApp number','WhatsApp number','WhatsApp नंबर'],
+['(alert ke liye, optional)','(for alerts, optional)','(अलर्ट के लिए, वैकल्पिक)'],
+['Check aur save karein','Check and save','चेक करें और सेव करें'],
+['Browser notifications chalu karein','Turn on browser notifications','ब्राउज़र नोटिफ़िकेशन चालू करें'],
+['Kul licenses','Total licenses','कुल लाइसेंस'],
+['Valid','Valid','वैलिड'],
+['90 din ke andar expire','Expiring within 90 days','90 दिन के अंदर एक्सपायर'],
+['Expired','Expired','एक्सपायर्ड'],
+['Details daalein','Enter the details','डिटेल्स डालें'],
+['Business ka naam, 14 digit license number aur certificate par likhi expiry date.','Business name, the 14-digit license number and the expiry date printed on the certificate.','बिज़नेस का नाम, 14 अंक का लाइसेंस नंबर और सर्टिफिकेट पर लिखी एक्सपायरी डेट।'],
+['Status dekhein','See the status','स्टेटस देखें'],
+['Page batata hai ki license valid hai, jaldi expire hoga ya expire ho chuka hai.','The page shows whether the license is valid, expiring soon or already expired.','पेज बताता है कि लाइसेंस वैलिड है, जल्दी एक्सपायर होगा या एक्सपायर हो चुका है।'],
+['Alert paayein','Get alerts','अलर्ट पाएँ'],
+['Reminder WhatsApp par bhejein ya browser notification chalu rakhein.','Send a reminder on WhatsApp or keep browser notifications on.','WhatsApp पर रिमाइंडर भेजें या ब्राउज़र नोटिफ़िकेशन चालू रखें।'],
+['Aapka data sirf is device ke browser mein save hota hai. Asli license ki verification aur renewal ke niyam ke liye official portal dekhein:','Your data is saved only in this device’s browser. For real license verification and renewal rules, see the official portal:','आपका डेटा सिर्फ़ इस डिवाइस के ब्राउज़र में सेव होता है। असली लाइसेंस वेरिफ़िकेशन और रिन्यूअल के नियमों के लिए आधिकारिक पोर्टल देखें:'],
+['. Ye tool FSSAI ka official hissa nahi hai.','. This tool is not an official part of FSSAI.','। यह टूल FSSAI का आधिकारिक हिस्सा नहीं है।'],
+['Jaise: Sharma Sweets','e.g. Sharma Sweets','जैसे: शर्मा स्वीट्स'],
+['Alert bhejein','Send alert','अलर्ट भेजें'],
+['Hatayein','Remove','हटाएँ'],
+['Abhi koi license nahi hai. Upar form mein pehla license jodein.','No licenses yet. Add your first license in the form.','अभी कोई लाइसेंस नहीं है। फ़ॉर्म में पहला लाइसेंस जोड़ें।'],
+['Sab licenses valid hain. Abhi koi alert nahi.','All licenses are valid. No alerts right now.','सभी लाइसेंस वैलिड हैं। अभी कोई अलर्ट नहीं।'],
+['WhatsApp par alert bhejein','Send alert on WhatsApp','WhatsApp पर अलर्ट भेजें'],
+['Business ka naam likhein.','Enter the business name.','बिज़नेस का नाम लिखें।'],
+['FSSAI number poore 14 digit ka hona chahiye.','The FSSAI number must be exactly 14 digits.','FSSAI नंबर पूरे 14 अंक का होना चाहिए।'],
+['Expiry date chunein.','Choose the expiry date.','एक्सपायरी डेट चुनें।'],
+['WhatsApp number 10 digit ka (6 se 9 se shuru) hona chahiye.','The WhatsApp number must be 10 digits and start with 6 to 9.','WhatsApp नंबर 10 अंक का होना चाहिए और 6 से 9 के बीच से शुरू होना चाहिए।'],
+['Ye license number pehle se list mein hai.','This license number is already in the list.','यह लाइसेंस नंबर पहले से लिस्ट में है।'],
+['Is browser mein notifications support nahi hain.','This browser does not support notifications.','इस ब्राउज़र में नोटिफ़िकेशन सपोर्ट नहीं हैं।'],
+['Notifications allow nahi hue.','Notifications were not allowed.','नोटिफ़िकेशन की अनुमति नहीं मिली।'],
+['Notifications yahan available nahi hain.','Notifications are not available here.','नोटिफ़िकेशन यहाँ उपलब्ध नहीं हैं।'],
+['Aaj expire','Expires today','आज एक्सपायर'],
+['Bahut jaldi','Very soon','बहुत जल्दी'],
+['Jaldi expire','Expiring soon','जल्दी एक्सपायर'],
+['Expiry paas','Expiry near','एक्सपायरी पास'],
+['Aaj','Today','आज'],
+['din','days','दिन'],
+['Expire ho chuka hai ({n} din pehle). Turant renew karein.','Expired {n} days ago. Renew immediately.','एक्सपायर हो चुका है ({n} दिन पहले)। तुरंत रिन्यू करें।'],
+['Aaj expiry ki last date hai.','Today is the last date.','आज एक्सपायरी की आखिरी तारीख है।'],
+['Sirf {n} din bache hain. Abhi renew karein.','Only {n} days left. Renew now.','सिर्फ़ {n} दिन बचे हैं। अभी रिन्यू करें।'],
+['{n} din bache hain. Renewal file kar dein.','{n} days left. File the renewal.','{n} दिन बचे हैं। रिन्यूअल फ़ाइल कर दें।'],
+['{n} din bache hain. Renewal ki planning shuru karein.','{n} days left. Start planning the renewal.','{n} दिन बचे हैं। रिन्यूअल की प्लानिंग शुरू करें।'],
+['{n} din bache hain.','{n} days left.','{n} दिन बचे हैं।'],
+['FSSAI License Alert','FSSAI License Alert','FSSAI लाइसेंस अलर्ट'],
+['Business','Business','बिज़नेस'],
+['License No','License No','लाइसेंस नंबर'],
+['Expiry','Expiry','एक्सपायरी'],
+['Status','Status','स्टेटस'],
+['Ise kyun use karein','Why use it','इसे क्यों इस्तेमाल करें'],
+['Renewal kabhi miss na ho','Never miss a renewal','रिन्यूअल कभी मिस न हो'],
+['Din bache hain, saaf dikhta hai. Alerts 90, 30 aur 7 din pehle se aate hain.','See the days left at a glance. Alerts start 90, 30 and 7 days before expiry.','बचे हुए दिन साफ़ दिखते हैं। अलर्ट 90, 30 और 7 दिन पहले से आते हैं।'],
+['Reminder wahin jahan aap kaam karte hain','Reminders where you already work','रिमाइंडर वहीं जहाँ आप काम करते हैं'],
+['WhatsApp par ready message bhejein ya browser notification chalu rakhein.','Send a ready message on WhatsApp or keep browser notifications on.','WhatsApp पर तैयार मैसेज भेजें या ब्राउज़र नोटिफ़िकेशन चालू रखें।'],
+['Private aur simple','Private and simple','प्राइवेट और सरल'],
+['Koi account ya server nahi. Aapka data sirf aapke browser mein rehta hai.','No account and no server. Your data stays in your browser.','कोई अकाउंट या सर्वर नहीं। आपका डेटा सिर्फ़ आपके ब्राउज़र में रहता है।'],
+['Food businesses ke liye bana','Built for food businesses','फ़ूड बिज़नेस के लिए बना'],
+['Restaurants aur cafes','Restaurants and cafes','रेस्टोरेंट और कैफ़े'],
+['Sweet shops aur bakeries','Sweet shops and bakeries','मिठाई की दुकानें और बेकरी'],
+['Grocery aur retail','Grocery and retail','किराना और रिटेल'],
+['Aksar poochhe jaane wale sawaal','Frequently asked questions','अक्सर पूछे जाने वाले सवाल'],
+['Kya ye FSSAI database se license check karta hai?','Does it check the FSSAI database?','क्या यह FSSAI डेटाबेस से लाइसेंस चेक करता है?'],
+['Nahi. Expiry date aap certificate se daalte hain. Asli verification ke liye official FSSAI portal use karein.','No. You enter the expiry date from your certificate. For real verification use the official FSSAI portal.','नहीं। एक्सपायरी डेट आप सर्टिफिकेट से डालते हैं। असली वेरिफ़िकेशन के लिए आधिकारिक FSSAI पोर्टल इस्तेमाल करें।'],
+['Mera data kahan save hota hai?','Where is my data stored?','मेरा डेटा कहाँ सेव होता है?'],
+['Sirf aapke browser ke localStorage mein. Kuch bhi kisi server par nahi bheja jaata.','Only in your browser localStorage. Nothing is sent to a server.','सिर्फ़ आपके ब्राउज़र के localStorage में। कुछ भी किसी सर्वर पर नहीं भेजा जाता।'],
+['Kya WhatsApp message apne aap chala jaata hai?','Is the WhatsApp message sent automatically?','क्या WhatsApp मैसेज अपने आप चला जाता है?'],
+['Nahi. WhatsApp tayyar message ke saath khulta hai aur aap Send dabate hain.','No. WhatsApp opens with the message ready and you press Send.','नहीं। WhatsApp तैयार मैसेज के साथ खुलता है और आप Send दबाते हैं।'],
+['Rules','Rules','नियम'],
+['Naye license (1 April 2026 ke baad) mein expiry nahi hoti. Aise mein annual fee ki due date daalein.','New licenses (issued after 1 April 2026) have no expiry. In that case, enter the annual fee due date.','नए लाइसेंस (1 अप्रैल 2026 के बाद) की एक्सपायरी नहीं होती। ऐसे में सालाना फ़ीस की ड्यू डेट डालें।'],
+['FSSAI ke rules aur guidelines','FSSAI rules and guidelines','FSSAI के नियम और गाइडलाइंस'],
+['December 2026 tak ki jaankari, sirf general guidance ke liye. Rules badal sakte hain, isliye FoSCoS par confirm karein.','Information as of December 2026, for general guidance only. Rules can change, so confirm on FoSCoS.','दिसंबर 2026 तक की जानकारी, सिर्फ़ सामान्य मार्गदर्शन के लिए। नियम बदल सकते हैं, इसलिए FoSCoS पर कन्फ़र्म करें।'],
+['2026 ka sabse bada badlaav','The biggest change in 2026','2026 का सबसे बड़ा बदलाव'],
+['1 April 2026 ya uske baad jaari hue license aur registration perpetual hain, yaani unki koi expiry date ya renewal nahi hota. Lekin annual fee har saal bharni padti hai, warna license apne aap suspend maana jaata hai. Purane certificates par chhapi expiry date tab tak lagu rehti hai jab tak wo naye system mein nahi aate.','Licenses and registrations issued on or after 1 April 2026 are perpetual, so they have no expiry date or renewal. The annual fee must still be paid every year, otherwise the license is treated as suspended automatically. Older certificates keep the expiry date printed on them until they move to the new system.','1 अप्रैल 2026 या उसके बाद जारी हुए लाइसेंस और रजिस्ट्रेशन परपेचुअल हैं, यानी उनकी कोई एक्सपायरी डेट या रिन्यूअल नहीं होता। लेकिन सालाना फ़ीस हर साल भरनी पड़ती है, वरना लाइसेंस अपने आप सस्पेंड माना जाता है। पुराने सर्टिफिकेट पर छपी एक्सपायरी डेट तब तक लागू रहती है जब तक वे नए सिस्टम में नहीं आते।'],
+['Kaunsa certificate chahiye?','Which certificate do you need?','आपको कौन सा सर्टिफिकेट चाहिए?'],
+['1 April 2026 se turnover ke hisaab se: Registration ₹1.5 crore tak, State license ₹1.5 crore se ₹50 crore tak, aur Central license ₹50 crore se upar. Kuch kaam, jaise importers ya caterers, par alag niyam lagte hain, isliye apni category FoSCoS par check karein.','From 1 April 2026, by annual turnover: Registration up to ₹1.5 crore, State license above ₹1.5 crore up to ₹50 crore, and Central license above ₹50 crore. Some activities, such as importers or caterers, follow separate rules, so check your category on FoSCoS.','1 अप्रैल 2026 से टर्नओवर के हिसाब से: रजिस्ट्रेशन ₹1.5 करोड़ तक, स्टेट लाइसेंस ₹1.5 करोड़ से ₹50 करोड़ तक, और सेंट्रल लाइसेंस ₹50 करोड़ से ऊपर। कुछ काम, जैसे इम्पोर्टर या केटरर, पर अलग नियम लगते हैं, इसलिए अपनी कैटेगरी FoSCoS पर चेक करें।'],
+['Annual fee aur suspension','Annual fee and suspension','सालाना फ़ीस और सस्पेंशन'],
+['Annual fee har saal bharna zaroori hai. Fee na bharne par license suspend maana jaata hai, aur tab tak food business chalana mana hai. Late fee aur grace period ki details FoSCoS par dekhein. Is tracker mein annual fee ki due date daal kar aap reminder paa sakte hain.','The annual fee must be paid every year. If it is not paid, the license is treated as suspended and you cannot run the food business until it is restored. Check late fee and grace period details on FoSCoS. In this tracker you can enter the annual fee due date to get reminders.','सालाना फ़ीस हर साल भरना ज़रूरी है। फ़ीस न भरने पर लाइसेंस सस्पेंड माना जाता है, और तब तक फ़ूड बिज़नेस चलाना मना है। लेट फ़ीस और ग्रेस पीरियड की डिटेल्स FoSCoS पर देखें। इस ट्रैकर में सालाना फ़ीस की ड्यू डेट डालकर आप रिमाइंडर पा सकते हैं।'],
+['Roz ki compliance checklist','Everyday compliance checklist','रोज़ की कंप्लायंस चेकलिस्ट'],
+['Certificate aur 14 digit number dukaan par dikhayein.','Display the certificate and the 14-digit number at your premises.','सर्टिफिकेट और 14 अंक का नंबर दुकान पर दिखाएँ।'],
+['Packaged food ke label par FSSAI logo aur number chhapein.','Print the FSSAI logo and number on packaged food labels.','पैकेज्ड फ़ूड के लेबल पर FSSAI लोगो और नंबर छापें।'],
+['Schedule 4 ke hygiene aur sanitary niyam follow karein.','Follow the Schedule 4 hygiene and sanitary conditions.','शेड्यूल 4 के हाइजीन और सैनिटरी नियम मानें।'],
+['Jahan license ki shart ho, FoSTaC training wala food safety supervisor rakhein.','Keep a FoSTaC-trained food safety supervisor where the license requires it.','जहाँ लाइसेंस की शर्त हो, FoSTaC ट्रेनिंग वाला फ़ूड सेफ़्टी सुपरवाइज़र रखें।'],
+['Safai, pest control, paani ki testing aur staff ki medical fitness ke record rakhein.','Keep records of cleaning, pest control, water testing and staff medical fitness.','सफ़ाई, पेस्ट कंट्रोल, पानी की टेस्टिंग और स्टाफ़ की मेडिकल फ़िटनेस के रिकॉर्ड रखें।'],
+['Jahan lagu ho, FoSCoS par annual return file karein (aam taur par 31 May tak).','File the annual return on FoSCoS where it applies (usually by 31 May).','जहाँ लागू हो, FoSCoS पर सालाना रिटर्न फ़ाइल करें (आमतौर पर 31 मई तक)।'],
+['Business ya address mein badlaav ho toh FoSCoS par update karein.','Update FoSCoS when your business details or address change.','बिज़नेस या पते में बदलाव हो तो FoSCoS पर अपडेट करें।'],
+['Niyam todne par saza','Penalties for breaking the rules','नियम तोड़ने पर सज़ा'],
+['Bina license ya registration ke food business chalane par 6 mahine tak ki jail aur ₹5 lakh tak ka jurmana ho sakta hai (FSS Act 2006, Section 63). Hygiene ke niyam todne par pehle improvement notice milta hai, aur lagatar galti par license suspend ya cancel ho sakta hai.','Running a food business without a license or registration can lead to up to 6 months in jail and a fine of up to ₹5 lakh (FSS Act 2006, Section 63). Breaking hygiene rules first brings an improvement notice, and repeated default can lead to suspension or cancellation.','बिना लाइसेंस या रजिस्ट्रेशन के फ़ूड बिज़नेस चलाने पर 6 महीने तक की जेल और ₹5 लाख तक का जुर्माना हो सकता है (FSS Act 2006, धारा 63)। हाइजीन के नियम तोड़ने पर पहले इम्प्रूवमेंट नोटिस मिलता है, और लगातार गलती पर लाइसेंस सस्पेंड या कैंसल हो सकता है।'],
+['Official sources','Official sources','आधिकारिक स्रोत'],
+['Latest rules aur fees ke liye in official sites par jaayein:','For the latest rules and fees, visit these official sites:','ताज़ा नियमों और फ़ीस के लिए इन आधिकारिक साइट्स पर जाएँ:'],
+['FSSAI number 1 (license) ya 2 (registration) se shuru hona chahiye.','An FSSAI number must start with 1 (license) or 2 (registration).','FSSAI नंबर 1 (लाइसेंस) या 2 (रजिस्ट्रेशन) से शुरू होना चाहिए।'],
+['Ye number asli nahi lagta (sab digit same ya ek ke baad ek). Apne certificate se sahi number daalein.','This number does not look real (all digits the same or in sequence). Enter the correct number from your certificate.','यह नंबर असली नहीं लगता (सारे अंक एक जैसे या क्रम से)। अपने सर्टिफिकेट से सही नंबर डालें।'],
+['Sirf format check hua hai. Number asli hai ya nahi, ye FoSCoS par verify karein.','Only the format was checked. Verify on FoSCoS whether the number is genuine.','सिर्फ़ फ़ॉर्मेट चेक हुआ है। नंबर असली है या नहीं, यह FoSCoS पर वेरिफ़ाई करें।'],
+['FoSCoS par verify karein','Verify on FoSCoS','FoSCoS पर वेरिफ़ाई करें'],
+['Aapne verify kiya','Verified by you','आपने वेरिफ़ाई किया'],
+['Verify nahi hua','Not verified','वेरिफ़ाई नहीं हुआ'],
+['Maine verify kar liya','Mark as verified','वेरिफ़ाई कर लिया'],
+['Nishaan hatayein','Remove mark','निशान हटाएँ'],
+['Ye tool sirf number ka format check karta hai. Asli hone ki verification FoSCoS par karein.','This tool only checks the number format. Verify that it is genuine on FoSCoS.','यह टूल सिर्फ़ नंबर का फ़ॉर्मेट चेक करता है। असली होने की वेरिफ़िकेशन FoSCoS पर करें।'],
+['FoSCoS par dikha business ka naam','Business name shown on FoSCoS','FoSCoS पर दिखा बिज़नेस का नाम'],
+['Naam match hua','Name matches','नाम मिल गया'],
+['Kuch had tak milta hai','Partly matches','कुछ हद तक मिलता है'],
+['Naam match nahi hua','Name does not match','नाम नहीं मिला']
+];
+
+const strings = { en: {}, hi: {} };
+translations.forEach(([source, english, hindi]) => {
+  strings.en[source] = english;
+  strings.hi[source] = hindi;
+});
+
+// returns the text in the current language, or the original if we have no translation
+function t(text) {
+  const table = strings[currentLang];
+  return (table && table[text]) || text;
+}
+
+function translatePage() {
+  const skipTags = /^(SCRIPT|STYLE|OPTION)$/;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (skipTags.test(node.parentNode.nodeName) || !node.nodeValue.trim()) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    // keep the original text on the node so we can switch back later
+    const original = node.originalText !== undefined ? node.originalText : node.nodeValue;
+    const key = original.replace(/\s+/g, ' ').trim();
+    const table = strings[currentLang];
+    const translated = table && table[key];
+
+    if (translated !== undefined) {
+      if (node.originalText === undefined) node.originalText = node.nodeValue;
+      const before = /^\s/.test(original) ? ' ' : '';
+      const after = /\s$/.test(original) ? ' ' : '';
+      node.nodeValue = before + translated + after;
+    } else if (node.originalText !== undefined) {
+      node.nodeValue = node.originalText;
+    }
+  });
+
+  byId('name').placeholder = t('Jaise: Sharma Sweets');
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch (err) {}
+
+  document.documentElement.lang = lang === 'en' ? 'en' : 'hi';
+  byId('lang').value = lang;
+  byId('sent').innerHTML = '';
+  byId('err').textContent = '';
+  renderLicenses();
+  translatePage();
+}
+
+
+/* ---------- small helpers ---------- */
+function saveLicenses() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(licenses));
+  } catch (err) {}
+}
+
+// whole days from today to the expiry date, negative once it has passed
+function daysLeft(dateStr) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const expiry = new Date(dateStr + 'T00:00:00');
+  return Math.round((expiry - today) / 86400000);
+}
+
+function escapeHtml(text) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+  return text.replace(/[&<>"]/g, (ch) => map[ch]);
+}
+
+function formatDate(dateStr) {
+  const locale = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+  return new Date(dateStr + 'T00:00:00').toLocaleDateString(locale, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function keepDigitsOnly(e) {
+  e.target.value = e.target.value.replace(/\D/g, '');
+}
+
+function showError(message) {
+  byId('err').textContent = message;
+}
+
+
+/* ---------- status logic ---------- */
+function getStatus(days) {
+  const fill = (text, n) => t(text).replace('{n}', n);
+
+  if (days < 0) {
+    return {
+      cls: 'bad',
+      title: t('Expired'),
+      message: fill('Expire ho chuka hai ({n} din pehle). Turant renew karein.', -days),
+      label: t('Expired')
+    };
+  }
+  if (days === 0) {
+    return {
+      cls: 'bad',
+      title: t('Aaj expire'),
+      message: t('Aaj expiry ki last date hai.'),
+      label: t('Aaj')
+    };
+  }
+
+  const label = days + ' ' + t('din');
+
+  if (days <= 7) {
+    return { cls: 'bad', title: t('Bahut jaldi'), message: fill('Sirf {n} din bache hain. Abhi renew karein.', days), label };
+  }
+  if (days <= 30) {
+    return { cls: 'warn', title: t('Jaldi expire'), message: fill('{n} din bache hain. Renewal file kar dein.', days), label };
+  }
+  if (days <= 90) {
+    return { cls: 'warn', title: t('Expiry paas'), message: fill('{n} din bache hain. Renewal ki planning shuru karein.', days), label };
+  }
+  return { cls: 'ok', title: t('Valid'), message: fill('{n} din bache hain.', days), label };
+}
+
+function buildWhatsAppLink(item) {
+  const status = getStatus(daysLeft(item.exp));
+  const lines = [
+    '\u{1F37D}\uFE0F *' + t('FSSAI License Alert') + '*',
+    t('Business') + ': ' + item.name,
+    t('License No') + ': ' + item.num,
+    t('Expiry') + ': ' + formatDate(item.exp),
+    t('Status') + ': ' + status.title,
+    status.message
+  ];
+  // numbers are Indian, so 91 is added in front
+  return 'https://wa.me/91' + item.phone + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+
+/* ---------- rendering ---------- */
+// Compares the name the user entered with the one they copied from FoSCoS.
+// The page cannot fetch the real name itself, so this is a manual cross-check.
+function cleanName(text) {
+  const skip = ['ms', 'pvt', 'private', 'ltd', 'limited', 'llp', 'and', 'the', 'co', 'company'];
+  return text
+    .toLowerCase()
+    .replace(/m\/s/g, ' ')
+    .replace(/&/g, ' ')
+    .replace(/[^a-z0-9\u0900-\u097f\s]/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word && !skip.includes(word));
+}
+
+function compareNames(a, b) {
+  const x = cleanName(a);
+  const y = cleanName(b);
+  if (!x.length || !y.length) return 'none';
+  if (x.join(' ') === y.join(' ')) return 'match';
+  const shared = x.filter((word) => y.includes(word)).length;
+  return shared / Math.max(x.length, y.length) >= 0.6 ? 'partial' : 'mismatch';
+}
+
+function buildNameCheck(item) {
+  const labels = {
+    match: ['v-ok', 'Naam match hua'],
+    partial: ['v-no', 'Kuch had tak milta hai'],
+    mismatch: ['v-bad', 'Naam match nahi hua']
+  };
+  let tag = '';
+  if (item.fosName) {
+    const result = labels[compareNames(item.name, item.fosName)];
+    if (result) tag = `<span class="vtag ${result[0]}">${t(result[1])}</span>`;
+  }
+  return `<div class="vname">
+          <input data-fos="${item.id}" value="${escapeHtml(item.fosName || '')}" placeholder="${t('FoSCoS par dikha business ka naam')}" maxlength="80">
+          ${tag}
+        </div>`;
+}
+
+function buildRow(item) {
+  const status = getStatus(daysLeft(item.exp));
+  const waButton = item.phone
+    ? `<a class="wa" href="${buildWhatsAppLink(item)}" target="_blank" rel="noopener">${WA_ICON}${t('Alert bhejein')}</a>`
+    : '';
+
+  return `
+    <div class="row">
+      <div>
+        <div class="nm">${escapeHtml(item.name)}</div>
+        <div class="sm mono">${item.num}</div>
+        <div class="vrow">
+          <span class="vtag ${item.verified ? 'v-ok' : 'v-no'}">${item.verified ? t('Aapne verify kiya') : t('Verify nahi hua')}</span>
+          <a class="vlink" href="https://foscos.fssai.gov.in" target="_blank" rel="noopener">${t('FoSCoS par verify karein')}</a>
+          <button class="vbtn" data-verify="${item.id}">${item.verified ? t('Nishaan hatayein') : t('Maine verify kar liya')}</button>
+        </div>
+        ${buildNameCheck(item)}
+      </div>
+      <div>
+        <div class="sm">${t('Expiry date')}</div>
+        <div>${formatDate(item.exp)}</div>
+      </div>
+      <div>
+        <div class="days d-${status.cls}">${status.label}</div>
+        <span class="pill ${status.cls}">${status.title}</span>
+      </div>
+      <div class="acts">
+        ${waButton}
+        <button class="ghost" data-id="${item.id}">${t('Hatayein')}</button>
+      </div>
+    </div>`;
+}
+
+function renderLicenses() {
+  const sorted = [...licenses].sort((a, b) => a.exp.localeCompare(b.exp));
+  let valid = 0;
+  let expiringSoon = 0;
+  let expired = 0;
+  const alerts = [];
+
+  sorted.forEach((item) => {
+    const days = daysLeft(item.exp);
+    const status = getStatus(days);
+
+    if (days < 0) expired++;
+    else if (status.cls === 'ok') valid++;
+    else expiringSoon++;
+
+    if (status.cls !== 'ok') {
+      alerts.push(`<div class="alert ${status.cls}"><b>${escapeHtml(item.name)}</b> (${item.num}): ${status.message}</div>`);
+    }
+  });
+
+  byId('s-all').textContent = licenses.length;
+  byId('s-ok').textContent = valid;
+  byId('s-soon').textContent = expiringSoon;
+  byId('s-bad').textContent = expired;
+
+  let alertHtml = '';
+  if (alerts.length) {
+    alertHtml = alerts.join('');
+  } else if (licenses.length) {
+    alertHtml = '<div class="alert ok">' + t('Sab licenses valid hain. Abhi koi alert nahi.') + '</div>';
+  }
+  byId('alerts').innerHTML = alertHtml;
+
+  byId('rows').innerHTML = sorted.length
+    ? sorted.map(buildRow).join('')
+    : '<div class="empty">' + t('Abhi koi license nahi hai. Upar form mein pehla license jodein.') + '</div>';
+
+  document.querySelectorAll('[data-fos]').forEach((input) => {
+    input.onchange = () => {
+      const item = licenses.find((x) => String(x.id) === input.dataset.fos);
+      if (item) item.fosName = input.value.trim();
+      saveLicenses();
+      renderLicenses();
+    };
+  });
+
+  document.querySelectorAll('[data-verify]').forEach((btn) => {
+    btn.onclick = () => {
+      const item = licenses.find((x) => String(x.id) === btn.dataset.verify);
+      if (item) item.verified = !item.verified;
+      saveLicenses();
+      renderLicenses();
+    };
+  });
+
+  document.querySelectorAll('[data-id]').forEach((btn) => {
+    btn.onclick = () => {
+      licenses = licenses.filter((item) => String(item.id) !== btn.dataset.id);
+      saveLicenses();
+      renderLicenses();
+    };
+  });
+}
+
+
+/* ---------- adding a license ---------- */
+// Basic sanity check only. It cannot prove a number is real, just catch obvious junk.
+// (license numbers start with 1, registrations with 2)
+function numberProblem(num) {
+  if (!/^[12]/.test(num)) {
+    return 'FSSAI number 1 (license) ya 2 (registration) se shuru hona chahiye.';
+  }
+  const sameDigits = /^(\d)\1{13}$/.test(num);
+  const inSequence = '01234567890123456789'.includes(num) || '98765432109876543210'.includes(num);
+  if (sameDigits || inSequence) {
+    return 'Ye number asli nahi lagta (sab digit same ya ek ke baad ek). Apne certificate se sahi number daalein.';
+  }
+  return '';
+}
+
+function handleAdd() {
+  const name = byId('name').value.trim();
+  const num = byId('num').value;
+  const exp = byId('exp').value;
+  const phone = byId('phone').value;
+
+  if (!name) return showError(t('Business ka naam likhein.'));
+  if (!/^\d{14}$/.test(num)) return showError(t('FSSAI number poore 14 digit ka hona chahiye.'));
+  const problem = numberProblem(num);
+  if (problem) return showError(t(problem));
+  if (!exp) return showError(t('Expiry date chunein.'));
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) {
+    return showError(t('WhatsApp number 10 digit ka (6 se 9 se shuru) hona chahiye.'));
+  }
+  if (licenses.some((item) => item.num === num)) {
+    return showError(t('Ye license number pehle se list mein hai.'));
+  }
+
+  const item = { id: Date.now(), name, num, exp, phone, verified: false };
+  licenses.push(item);
+  saveLicenses();
+  try {
+    localStorage.setItem('fssai-phone', phone);
+  } catch (err) {}
+
+  showError('');
+  byId('name').value = '';
+  byId('num').value = '';
+  byId('exp').value = '';
+
+  // show the result right under the form
+  const status = getStatus(daysLeft(exp));
+  let resultHtml = `<div class="alert ${status.cls}" style="margin-bottom:10px"><b>${status.title}:</b> ${status.message}</div>`;
+  resultHtml += `<div class="sm" style="margin-bottom:10px">${t('Sirf format check hua hai. Number asli hai ya nahi, ye FoSCoS par verify karein.')}</div>`;
+  resultHtml += `<a class="verify" href="https://foscos.fssai.gov.in" target="_blank" rel="noopener">${t('FoSCoS par verify karein')}</a>`;
+  if (phone) {
+    resultHtml += `<a class="wa" href="${buildWhatsAppLink(item)}" target="_blank" rel="noopener">${WA_ICON}${t('WhatsApp par alert bhejein')}</a>`;
+  }
+  byId('sent').innerHTML = resultHtml;
+
+  renderLicenses();
+  showNotifications();
+}
+
+
+/* ---------- browser notifications ---------- */
+async function enableNotifications() {
+  try {
+    if (!('Notification' in window)) {
+      showError(t('Is browser mein notifications support nahi hain.'));
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    showError(permission === 'granted' ? '' : t('Notifications allow nahi hue.'));
+    if (permission === 'granted') showNotifications();
+  } catch (err) {
+    showError(t('Notifications yahan available nahi hain.'));
+  }
+}
+
+function showNotifications() {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    licenses.forEach((item) => {
+      const status = getStatus(daysLeft(item.exp));
+      if (status.cls !== 'ok') {
+        new Notification('FSSAI: ' + item.name, { body: status.message });
+      }
+    });
+  } catch (err) {}
+}
+
+
+/* ---------- start up ---------- */
+byId('num').oninput = keepDigitsOnly;
+byId('phone').oninput = keepDigitsOnly;
+byId('add').onclick = handleAdd;
+byId('notif').onclick = enableNotifications;
+byId('lang').onchange = (e) => setLanguage(e.target.value);
+
+try {
+  byId('phone').value = localStorage.getItem('fssai-phone') || '';
+} catch (err) {}
+
+setLanguage(currentLang);
+showNotifications();
+</script>
+</body>
+</html>
